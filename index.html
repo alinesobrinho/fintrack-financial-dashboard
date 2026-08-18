@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        FinTrack | Dashboard Financeiro
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+
+<body>
+
+    <div class="app">
+
+
+        <!-- =========================
+             SIDEBAR
+        ========================== -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    F
+                </div>
+
+                <span>
+                    FinTrack
+                </span>
+
+            </div>
+
+
+            <nav class="menu">
+
+                <a
+                    href="#"
+                    class="menu-item active"
+                    data-page="dashboard"
+                >
+                    <span>⌂</span>
+                    Dashboard
+                </a>
+
+
+                <a
+                    href="#"
+                    class="menu-item"
+                    data-page="transactions"
+                >
+                    <span>↕</span>
+                    Transações
+                </a>
+
+
+                <a
+                    href="#"
+                    class="menu-item"
+                    data-page="categories"
+                >
+                    <span>◈</span>
+                    Categorias
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-footer">
+
+                <p>
+                    FinTrack
+                </p>
+
+                <span>
+                    Controle suas finanças
+                </span>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =========================
+             MAIN
+        ========================== -->
+
+        <main class="main">
+
+
+            <!-- =========================
+                 DASHBOARD
+            ========================== -->
+
+            <section
+                id="dashboardPage"
+                class="page active-page"
+            >
+
+                <header class="header">
+
+                    <div>
+
+                        <div class="page-title-row">
+
+                            <div>
+
+                                <h1>
+                                    Dashboard
+                                </h1>
+
+                                <p>
+                                    Tenha uma visão geral das suas finanças.
+                                </p>
+
+                            </div>
+
+
+                            <span
+                                id="currentMonth"
+                                class="current-month"
+                            >
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <button class="add-button">
+                        + Nova transação
+                    </button>
+
+                </header>
+
+
+
+                <!-- FILTRO DE PERÍODO -->
+
+                <div class="period-filter">
+
+                    <div>
+
+                        <span class="period-label">
+                            Período
+                        </span>
+
+                        <p>
+                            Selecione o período da análise
+                        </p>
+
+                    </div>
+
+
+                    <select id="periodFilter">
+
+                        <option value="month">
+                            Este mês
+                        </option>
+
+                        <option value="3months">
+                            Últimos 3 meses
+                        </option>
+
+                        <option
+                            value="6months"
+                            selected
+                        >
+                            Últimos 6 meses
+                        </option>
+
+                        <option value="year">
+                            Este ano
+                        </option>
+
+                        <option value="all">
+                            Todo o período
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- CARDS -->
+
+                <section class="summary">
+
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <span>
+                                Saldo atual
+                            </span>
+
+                            <span class="card-icon">
+                                💰
+                            </span>
+
+                        </div>
+
+
+                        <h2 id="balance">
+                            R$ 0,00
+                        </h2>
+
+
+                        <p
+                            id="balanceStatus"
+                            class="positive"
+                        >
+                            Seu saldo disponível
+                        </p>
+
+                    </div>
+
+
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <span>
+                                Receitas
+                            </span>
+
+                            <span class="card-icon">
+                                ↗
+                            </span>
+
+                        </div>
+
+
+                        <h2 id="income">
+                            R$ 0,00
+                        </h2>
+
+
+                        <p class="positive">
+                            Total recebido
+                        </p>
+
+                    </div>
+
+
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <span>
+                                Despesas
+                            </span>
+
+                            <span class="card-icon">
+                                ↘
+                            </span>
+
+                        </div>
+
+
+                        <h2 id="expenses">
+                            R$ 0,00
+                        </h2>
+
+
+                        <p class="negative">
+                            Total gasto
+                        </p>
+
+                    </div>
+
+
+
+                    <div class="card">
+
+                        <div class="card-header">
+
+                            <span>
+                                Economia
+                            </span>
+
+                            <span class="card-icon">
+                                ◉
+                            </span>
+
+                        </div>
+
+
+                        <h2 id="savings">
+                            0%
+                        </h2>
+
+
+                        <p
+                            id="savingsStatus"
+                            class="neutral"
+                        >
+                            Taxa de economia
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- INSIGHT -->
+
+                <section
+                    id="financialInsight"
+                    class="financial-insight"
+                >
+
+                    <div class="insight-icon">
+                        💡
+                    </div>
+
+
+                    <div class="insight-content">
+
+                        <span>
+                            Análise financeira
+                        </span>
+
+
+                        <h3 id="insightTitle">
+                            Analisando suas finanças...
+                        </h3>
+
+
+                        <p id="insightText">
+                            Aguarde enquanto calculamos seus principais indicadores.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- GRÁFICOS -->
+
+                <section class="charts">
+
+
+                    <div class="chart-card">
+
+                        <div class="section-title">
+
+                            <div>
+
+                                <h3>
+                                    Receitas x Despesas
+                                </h3>
+
+                                <p id="chartPeriodText">
+                                    Últimos seis meses
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="chart-container">
+
+                            <canvas
+                                id="incomeExpenseChart"
+                            ></canvas>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="chart-card">
+
+                        <div class="section-title">
+
+                            <div>
+
+                                <h3>
+                                    Despesas por categoria
+                                </h3>
+
+                                <p>
+                                    Distribuição no período
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="chart-container">
+
+                            <canvas
+                                id="categoryChart"
+                            ></canvas>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- TRANSAÇÕES RECENTES -->
+
+                <section class="transactions">
+
+                    <div class="section-title">
+
+                        <div>
+
+                            <h3>
+                                Últimas transações
+                            </h3>
+
+                            <p>
+                                Suas movimentações mais recentes
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            class="view-all"
+                            id="viewAllTransactions"
+                        >
+                            Ver todas
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="transactionList"
+                        class="transaction-list"
+                    >
+                    </div>
+
+                </section>
+
+            </section>
+
+
+
+            <!-- =========================
+                 TRANSAÇÕES
+            ========================== -->
+
+            <section
+                id="transactionsPage"
+                class="page"
+            >
+
+                <header class="header">
+
+                    <div>
+
+                        <h1>
+                            Transações
+                        </h1>
+
+                        <p>
+                            Consulte e gerencie todas as suas movimentações.
+                        </p>
+
+                    </div>
+
+
+                    <button class="add-button">
+                        + Nova transação
+                    </button>
+
+                </header>
+
+
+
+                <!-- FILTROS -->
+
+                <section class="filters">
+
+                    <div class="search-box">
+
+                        <span>
+                            🔎
+                        </span>
+
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Buscar transação..."
+                        >
+
+                    </div>
+
+
+                    <select id="typeFilter">
+
+                        <option value="all">
+                            Todos os tipos
+                        </option>
+
+                        <option value="income">
+                            Receitas
+                        </option>
+
+                        <option value="expense">
+                            Despesas
+                        </option>
+
+                    </select>
+
+
+                    <select id="categoryFilter">
+
+                        <option value="all">
+                            Todas as categorias
+                        </option>
+
+                        <option value="Salário">
+                            Salário
+                        </option>
+
+                        <option value="Freelance">
+                            Freelance
+                        </option>
+
+                        <option value="Alimentação">
+                            Alimentação
+                        </option>
+
+                        <option value="Moradia">
+                            Moradia
+                        </option>
+
+                        <option value="Contas">
+                            Contas
+                        </option>
+
+                        <option value="Transporte">
+                            Transporte
+                        </option>
+
+                        <option value="Lazer">
+                            Lazer
+                        </option>
+
+                        <option value="Saúde">
+                            Saúde
+                        </option>
+
+                        <option value="Outros">
+                            Outros
+                        </option>
+
+                    </select>
+
+                </section>
+
+
+
+                <!-- LISTA -->
+
+                <section class="transactions">
+
+                    <div class="section-title">
+
+                        <div>
+
+                            <h3>
+                                Todas as transações
+                            </h3>
+
+
+                            <p id="transactionCount">
+                                0 transações
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            id="exportCsvButton"
+                            class="export-button"
+                            type="button"
+                        >
+                            ↓ Exportar CSV
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        id="allTransactionsList"
+                        class="transaction-list"
+                    >
+                    </div>
+
+                </section>
+
+            </section>
+
+
+
+            <!-- =========================
+                 CATEGORIAS
+            ========================== -->
+
+            <section
+                id="categoriesPage"
+                class="page"
+            >
+
+                <header class="header">
+
+                    <div>
+
+                        <h1>
+                            Categorias
+                        </h1>
+
+                        <p>
+                            Veja como suas despesas estão distribuídas.
+                        </p>
+
+                    </div>
+
+                </header>
+
+
+                <section
+                    id="categoriesGrid"
+                    class="categories-grid"
+                >
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+
+    <!-- =========================
+         MODAL
+    ========================== -->
+
+    <div
+        id="transactionModal"
+        class="modal"
+    >
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2 id="modalTitle">
+                        Nova transação
+                    </h2>
+
+                    <p id="modalDescription">
+                        Adicione uma nova movimentação financeira.
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="closeModal"
+                    class="close-modal"
+                    type="button"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="transactionForm">
+
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Descrição
+                    </label>
+
+
+                    <input
+                        type="text"
+                        id="description"
+                        placeholder="Ex: Supermercado"
+                        required
+                    >
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="amount">
+                        Valor
+                    </label>
+
+
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="0,00"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="type">
+                            Tipo
+                        </label>
+
+
+                        <select
+                            id="type"
+                            required
+                        >
+
+                            <option value="income">
+                                Receita
+                            </option>
+
+                            <option value="expense">
+                                Despesa
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label for="category">
+                            Categoria
+                        </label>
+
+
+                        <select
+                            id="category"
+                            required
+                        >
+
+                            <option value="Salário">
+                                Salário
+                            </option>
+
+                            <option value="Freelance">
+                                Freelance
+                            </option>
+
+                            <option value="Alimentação">
+                                Alimentação
+                            </option>
+
+                            <option value="Moradia">
+                                Moradia
+                            </option>
+
+                            <option value="Contas">
+                                Contas
+                            </option>
+
+                            <option value="Transporte">
+                                Transporte
+                            </option>
+
+                            <option value="Lazer">
+                                Lazer
+                            </option>
+
+                            <option value="Saúde">
+                                Saúde
+                            </option>
+
+                            <option value="Outros">
+                                Outros
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="form-group">
+
+                    <label for="date">
+                        Data
+                    </label>
+
+
+                    <input
+                        type="date"
+                        id="date"
+                        required
+                    >
+
+                </div>
+
+
+
+                <div class="form-actions">
+
+                    <button
+                        type="button"
+                        id="cancelModal"
+                        class="cancel-button"
+                    >
+                        Cancelar
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="save-button"
+                        id="saveButton"
+                    >
+                        Salvar transação
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
